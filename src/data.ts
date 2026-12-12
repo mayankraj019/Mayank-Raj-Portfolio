@@ -54,6 +54,8 @@ export const projects = [
     tech: ['TanStack Start', 'React 19', 'TypeScript', 'Recharts'],
     link: 'https://github.com/mayankraj019/futurepath-ai',
     live: 'https://futurepath-ai-main-eta.vercel.app',
+    image: 'futurepath.png',
+    imageBg: '#000000',
     visual: 'gauge' as const,
   },
   {

@@ -145,7 +145,13 @@ export default function Work() {
                 </div>
               </div>
               {'image' in pr && pr.image ? (
-                <a className="vis vis-img" href={pr.live || pr.link} target="_blank" rel="noreferrer">
+                <a
+                  className="vis vis-img"
+                  href={pr.live || pr.link}
+                  target="_blank"
+                  rel="noreferrer"
+                  style={{ background: 'imageBg' in pr && pr.imageBg ? pr.imageBg : undefined }}
+                >
                   <img src={pr.image} alt={`${pr.name} logo`} />
                 </a>
               ) : (
