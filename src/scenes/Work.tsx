@@ -111,11 +111,14 @@ export default function Work() {
         return
       }
       if (mob) {
-        c.style.transform = `translate3d(${-ex * 40}vw,${y + (1 - intro) * 40}vh,0) scale(${d < 0 ? 1 + d * 0.04 : 1})`
+        const slideX = d > 0 ? -d * 115 : 0
+        const mobSc = d < 0 ? Math.max(0.9, 1 + d * 0.04) : 1
+        c.style.transform = `translate3d(${slideX - ex * 40}vw,${(d < 0 ? -d * 1.8 : 0) + (1 - intro) * 30}vh,0) scale(${mobSc})`
+        c.style.opacity = String(d > 0.85 ? Math.max(0, 1 - (d - 0.85) * 6) : Math.min(1, intro * 1.4))
       } else {
         c.style.transform = `translate3d(${-ex * 40}vw,${y + (1 - intro) * 60}vh,${z}px) rotateX(${rx}deg) rotateY(${(1 - intro) * -25 + ex * -20}deg) scale(${sc})`
+        c.style.opacity = String(op * Math.min(1, intro * 1.4))
       }
-      c.style.opacity = String(op * Math.min(1, intro * 1.4))
       c.style.visibility = 'visible'
       c.style.zIndex = String(100 - Math.round(Math.abs(d) * 10) + (d > 0 ? -50 : 0))
       c.style.pointerEvents = Math.abs(d) <= 0.52 ? 'auto' : 'none'
