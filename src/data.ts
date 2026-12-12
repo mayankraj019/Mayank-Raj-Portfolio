@@ -131,6 +131,8 @@ export const projects = [
     tech: ['Next.js', 'TypeScript', 'Framer Motion', 'Canvas API'],
     link: 'https://github.com/mayankraj019/Diwali',
     live: 'https://diwali-light-beyond-time.vercel.app',
+    image: 'diwali.jpg',
+    imageBg: '#06070a',
     visual: 'outfit' as const,
   },
   {
