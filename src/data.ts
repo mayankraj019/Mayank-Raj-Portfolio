@@ -106,6 +106,8 @@ export const projects = [
     desc: 'Web and mobile HR operations suite for attendance, leave tracking, daily reports, and approvals.',
     tech: ['TypeScript', 'React', 'Node.js', 'REST APIs'],
     link: 'https://github.com/mayankraj019/HR-MIS',
+    image: 'hrmis.jpg',
+    imageBg: '#ffffff',
     visual: 'gauge' as const,
   },
   {
