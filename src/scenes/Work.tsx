@@ -120,7 +120,7 @@ export default function Work() {
         c.style.opacity = String(op * Math.min(1, intro * 1.4))
       }
       c.style.visibility = 'visible'
-      c.style.zIndex = String(100 - Math.round(Math.abs(d) * 10) + (d > 0 ? -50 : 0))
+      c.style.zIndex = String(100 - Math.round(Math.abs(d) * 10) + (d > 0 ? (mob ? 50 : -50) : 0))
       c.style.pointerEvents = Math.abs(d) <= 0.52 ? 'auto' : 'none'
     })
     const idx = Math.round(q)
