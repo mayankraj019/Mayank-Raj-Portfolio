@@ -103,9 +103,20 @@ export default function Work() {
       }
       const intro = eOut(range(enter, 0.4, 1))
       const ex = exit
-      c.style.transform = `translate3d(${-ex * 40}vw,${y + (1 - intro) * 60}vh,${z}px) rotateX(${rx}deg) rotateY(${(1 - intro) * -25 + ex * -20}deg) scale(${sc})`
+      const mob = window.innerWidth < 820
+      const active = op > 0.01 && intro > 0.01 && Math.abs(d) <= 2.6
+      c.style.display = active ? '' : 'none'
+      if (!active) {
+        c.style.pointerEvents = 'none'
+        return
+      }
+      if (mob) {
+        c.style.transform = `translate3d(${-ex * 40}vw,${y + (1 - intro) * 40}vh,0) scale(${d < 0 ? 1 + d * 0.04 : 1})`
+      } else {
+        c.style.transform = `translate3d(${-ex * 40}vw,${y + (1 - intro) * 60}vh,${z}px) rotateX(${rx}deg) rotateY(${(1 - intro) * -25 + ex * -20}deg) scale(${sc})`
+      }
       c.style.opacity = String(op * Math.min(1, intro * 1.4))
-      c.style.visibility = op <= 0.01 || intro <= 0.01 ? 'hidden' : 'visible'
+      c.style.visibility = 'visible'
       c.style.zIndex = String(100 - Math.round(Math.abs(d) * 10) + (d > 0 ? -50 : 0))
       c.style.pointerEvents = Math.abs(d) <= 0.52 ? 'auto' : 'none'
     })

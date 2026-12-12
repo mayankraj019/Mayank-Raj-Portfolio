@@ -84,9 +84,8 @@ function measure() {
   SCENES.forEach((s, i) => {
     const el = document.getElementById(s.id)
     if (!el) return
-    const r = el.getBoundingClientRect()
-    metrics[i].top = r.top + window.scrollY
-    metrics[i].h = r.height
+    metrics[i].top = el.offsetTop
+    metrics[i].h = el.offsetHeight
   })
 }
 
@@ -155,18 +154,27 @@ function tick() {
 }
 
 let started = false
+const isTouchDevice = () => window.innerWidth < 820 || matchMedia('(pointer: coarse)').matches
+
 export function startDirector() {
   if (started) return
   started = true
   history.scrollRestoration = 'manual'
   window.scrollTo(0, 0)
-  lenis = new Lenis({ lerp: 0.075, smoothWheel: true, wheelMultiplier: 0.9, touchMultiplier: 1.4 })
-  lenis.stop()
-  gsap.ticker.add((time) => {
-    lenis!.raf(time * 1000)
-    tick()
-  })
-  gsap.ticker.lagSmoothing(0)
+  if (isTouchDevice()) {
+    // Use native iOS/Android scrolling directly without Lenis class overrides
+    document.documentElement.classList.remove('lenis', 'lenis-stopped')
+    gsap.ticker.add(() => tick())
+    gsap.ticker.lagSmoothing(0)
+  } else {
+    lenis = new Lenis({ lerp: 0.075, smoothWheel: true, wheelMultiplier: 0.9, touchMultiplier: 1.4 })
+    lenis.stop()
+    gsap.ticker.add((time) => {
+      lenis!.raf(time * 1000)
+      tick()
+    })
+    gsap.ticker.lagSmoothing(0)
+  }
   measure()
   const ro = new ResizeObserver(() => measure())
   ro.observe(document.body)
