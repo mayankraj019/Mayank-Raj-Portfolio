@@ -74,6 +74,8 @@ export const projects = [
     desc: 'AI website analysis agent extracting design tokens, component architectures, and build blueprints.',
     tech: ['TypeScript', 'Next.js', 'AI Agents', 'Design Systems'],
     link: 'https://github.com/mayankraj019/REBUILDIQ',
+    image: 'rebuildiq.jpg',
+    imageBg: '#f9f9f5',
     visual: 'heatmap' as const,
   },
   {
