@@ -101,13 +101,11 @@ export const projects = [
   },
   {
     no: '08',
-    name: 'HR-MIS & BAIF Intranet',
+    name: 'HR-MIS',
     kind: 'Enterprise · Full-Stack',
-    desc: 'Enterprise intranet, Tulsi AI RAG assistant, and HR operations suite for attendance, leave, and approvals.',
-    tech: ['Next.js 15', 'TypeScript', 'Supabase', 'REST APIs'],
+    desc: 'Web and mobile HR operations suite for attendance, leave tracking, daily reports, and approvals.',
+    tech: ['TypeScript', 'React', 'Node.js', 'REST APIs'],
     link: 'https://github.com/mayankraj019/HR-MIS',
-    image: 'baif.jpg',
-    imageBg: '#ffffff',
     visual: 'gauge' as const,
   },
   {
@@ -219,7 +217,7 @@ export const journey = [
     year: 'Aug 2026 – Present',
     title: 'SDE Intern',
     org: 'BAIF Development & Research Foundation',
-    text: 'Built full-stack Intranet, Tulsi AI RAG assistant, and LMS for 4,000+ learners.',
+    text: 'Built full-stack HR-MIS, Tulsi AI RAG assistant, and LMS for 4,000+ learners.',
   },
   {
     year: 'May – Jun 2026',
@@ -260,7 +258,7 @@ export const certs = [
   { t: 'Smart India Hackathon 2025', o: '6-Member Team' },
   { t: 'National Hackathon — Rank 7', o: '700+ Teams' },
   { t: 'Technical Workshop Lead', o: 'AI Nexus · MIT WPU' },
-  { t: 'SDE Intern — Intranet & LMS', o: 'BAIF Foundation' },
+  { t: 'SDE Intern — HR-MIS & LMS', o: 'BAIF Foundation' },
   { t: 'Google Campus Ambassador', o: 'Google · Current' },
   { t: '99.9528 Percentile', o: 'MHT CET' },
 ]
