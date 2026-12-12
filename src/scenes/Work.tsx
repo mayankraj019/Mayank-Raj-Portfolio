@@ -28,11 +28,11 @@ function Visual({ kind }: { kind: 'gauge' | 'heatmap' | 'outfit' }) {
           <path d="M20,110 A80,80 0 0,1 180,110" className="g-bg" />
           <path d="M20,110 A80,80 0 0,1 180,110" className="g-fg" />
         </svg>
-        <div className="g-score"><b>94</b><span className="mono">READINESS SCORE</span></div>
+        <div className="g-score"><b>100</b><span className="mono">READINESS SCORE</span></div>
         <div className="g-rows">
           {['Full-Stack Engineering', 'AI / RAG Systems', 'System Design', 'DSA & Problem Solving'].map((r, i) => (
             <div key={r} className={'g-row' + (i % 2 === 0 ? ' hot' : '')}>
-              <span className="dot" />{r}<span className="mono">{i % 2 === 0 ? '96%' : '88%'}</span>
+              <span className="dot" />{r}<span className="mono">100%</span>
             </div>
           ))}
         </div>

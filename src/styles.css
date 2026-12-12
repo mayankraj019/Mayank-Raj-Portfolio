@@ -234,7 +234,7 @@ a:hover .roll-in, button:hover .roll-in { transform: translateY(-50%); }
 .g-bg, .g-fg { fill: none; stroke-width: 16; stroke-linecap: round; }
 .g-bg { stroke: rgba(255, 255, 255, 0.25); }
 .g-fg { stroke: #fff; stroke-dasharray: 252; stroke-dashoffset: 252; animation: gauge 2.4s var(--ease) infinite alternate; }
-@keyframes gauge { to { stroke-dashoffset: 45; } }
+@keyframes gauge { to { stroke-dashoffset: 0; } }
 .g-score { text-align: center; margin-top: -44px; margin-bottom: 18px; }
 .g-score b { font-family: var(--display); font-weight: 400; font-size: 54px; display: block; line-height: 1; }
 .g-score span { font-size: 10px; opacity: 0.8; }
