@@ -101,11 +101,13 @@ export const projects = [
   },
   {
     no: '08',
-    name: 'HR-MIS',
+    name: 'HR-MIS & BAIF Intranet',
     kind: 'Enterprise · Full-Stack',
-    desc: 'Web and mobile HR operations suite for attendance, leave tracking, daily reports, and approvals.',
-    tech: ['TypeScript', 'React', 'Node.js', 'REST APIs'],
+    desc: 'Enterprise intranet, Tulsi AI RAG assistant, and HR operations suite for attendance, leave, and approvals.',
+    tech: ['Next.js 15', 'TypeScript', 'Supabase', 'REST APIs'],
     link: 'https://github.com/mayankraj019/HR-MIS',
+    image: 'baif.jpg',
+    imageBg: '#ffffff',
     visual: 'gauge' as const,
   },
   {
