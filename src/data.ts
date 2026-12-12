@@ -32,7 +32,7 @@ export const projects = [
     desc: 'AI itinerary platform generating 10,000+ personalised travel plans with live maps.',
     tech: ['Next.js', 'TypeScript', 'Gemini AI', 'Supabase'],
     link: 'https://github.com/mayankraj019/Plannora',
-    live: 'https://plannora.co.in',
+    live: 'https://plannora.co.in/',
     visual: 'outfit' as const,
   },
   {

@@ -123,7 +123,11 @@ export default function Work() {
                   <span className="red">{pr.no}</span>
                   <span>{pr.kind}</span>
                 </div>
-                <h3>{pr.name}</h3>
+                <h3>
+                  <a href={'live' in pr && pr.live ? pr.live : pr.link} target="_blank" rel="noreferrer">
+                    {pr.name}
+                  </a>
+                </h3>
                 <p>{pr.desc}</p>
                 <div className="chips">
                   {pr.tech.map((t) => <span key={t}>{t}</span>)}
