@@ -93,6 +93,8 @@ export const projects = [
     tech: ['Next.js 15', 'TypeScript', 'Prisma', 'Supabase'],
     link: 'https://github.com/mayankraj019/GharSathi',
     live: 'https://ghar-sathi-self.vercel.app',
+    image: 'gharsathi.png',
+    imageBg: '#ffffff',
     visual: 'outfit' as const,
   },
   {
