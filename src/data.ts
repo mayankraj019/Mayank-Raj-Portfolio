@@ -60,6 +60,26 @@ export const projects = [
   },
   {
     no: '04',
+    name: 'BAIF Intranet',
+    kind: 'Enterprise · AI RAG',
+    desc: 'Full-stack enterprise portal with Tulsi AI RAG assistant, 35 SQL migrations, RLS, and dynamic Apps Hub.',
+    tech: ['Next.js 15', 'TypeScript', 'Supabase', 'pgvector'],
+    image: 'hrmis.jpg',
+    imageBg: '#ffffff',
+    visual: 'heatmap' as const,
+  },
+  {
+    no: '05',
+    name: 'BAIF Enterprise LMS',
+    kind: 'EdTech · Enterprise',
+    desc: 'Multilingual LMS for 4,000+ rural learners with offline sync, Razorpay, and QR-verified certificates.',
+    tech: ['Next.js 14', 'Supabase', 'Razorpay', 'SHA-256'],
+    image: 'hrmis.jpg',
+    imageBg: '#ffffff',
+    visual: 'gauge' as const,
+  },
+  {
+    no: '06',
     name: 'BookVault',
     kind: 'AI · Study',
     desc: 'AI-powered reading tracker and study companion with summaries, flashcards, and semantic search.',
@@ -68,7 +88,7 @@ export const projects = [
     visual: 'gauge' as const,
   },
   {
-    no: '05',
+    no: '07',
     name: 'RebuildIQ',
     kind: 'AI · DevTools',
     desc: 'AI website analysis agent extracting design tokens, component architectures, and build blueprints.',
@@ -79,7 +99,7 @@ export const projects = [
     visual: 'heatmap' as const,
   },
   {
-    no: '06',
+    no: '08',
     name: 'Real-Time Stock Screener',
     kind: 'FinTech · Streaming',
     desc: 'Real-time market scanner filtering stocks by RSI, MACD, and volume over live WebSockets.',
@@ -88,7 +108,7 @@ export const projects = [
     visual: 'heatmap' as const,
   },
   {
-    no: '07',
+    no: '09',
     name: 'GharSathi',
     kind: 'PropTech · Full-Stack',
     desc: 'Smart rental requirement platform connecting home seekers directly with verified property experts.',
@@ -100,7 +120,7 @@ export const projects = [
     visual: 'outfit' as const,
   },
   {
-    no: '08',
+    no: '10',
     name: 'HR-MIS',
     kind: 'Enterprise · Full-Stack',
     desc: 'Web and mobile HR operations suite for attendance, leave tracking, daily reports, and approvals.',
@@ -111,7 +131,7 @@ export const projects = [
     visual: 'gauge' as const,
   },
   {
-    no: '09',
+    no: '11',
     name: 'Realtime Order Updates',
     kind: 'Event-Driven · Backend',
     desc: 'Event-driven order dashboard pushing instant updates via PostgreSQL LISTEN/NOTIFY and Socket.IO.',
@@ -120,7 +140,7 @@ export const projects = [
     visual: 'heatmap' as const,
   },
   {
-    no: '10',
+    no: '12',
     name: 'Production Control Dashboard',
     kind: 'Analytics · TypeScript',
     desc: 'Interactive production monitoring and operational control dashboard.',
@@ -130,7 +150,7 @@ export const projects = [
     visual: 'gauge' as const,
   },
   {
-    no: '11',
+    no: '13',
     name: 'Diwali — Light Beyond Time',
     kind: 'Interactive · Canvas',
     desc: 'Cinematic interactive Diwali greeting site with sacred Rangoli geometry and Canvas animations.',
@@ -142,7 +162,7 @@ export const projects = [
     visual: 'outfit' as const,
   },
   {
-    no: '12',
+    no: '14',
     name: 'Ink-Thought',
     kind: 'Editorial · SPA',
     desc: 'Distraction-free editorial blogging SPA with local-first IndexedDB persistence.',
@@ -151,7 +171,7 @@ export const projects = [
     visual: 'outfit' as const,
   },
   {
-    no: '13',
+    no: '15',
     name: 'ConnectFlow',
     kind: 'Web App · React',
     desc: 'Multi-step project inquiry portal with real-time validation, dark mode, and submissions dashboard.',
@@ -161,7 +181,7 @@ export const projects = [
     visual: 'gauge' as const,
   },
   {
-    no: '14',
+    no: '16',
     name: 'NavX',
     kind: 'Portfolio · React',
     desc: 'Modern developer portfolio with Framer Motion animations, timeline, and Web3Forms integration.',
@@ -170,7 +190,7 @@ export const projects = [
     visual: 'outfit' as const,
   },
   {
-    no: '15',
+    no: '17',
     name: 'NextGen Store',
     kind: 'E-Commerce · JS',
     desc: 'Modern storefront web application with product browsing and cart interactions.',
@@ -179,7 +199,7 @@ export const projects = [
     visual: 'outfit' as const,
   },
   {
-    no: '16',
+    no: '18',
     name: 'Faculty Dashboard',
     kind: 'Web App · JS',
     desc: 'Academic faculty management and course administration dashboard.',
@@ -188,7 +208,7 @@ export const projects = [
     visual: 'heatmap' as const,
   },
   {
-    no: '17',
+    no: '19',
     name: 'Handverse',
     kind: 'Interactive · Web',
     desc: 'Interactive web experiment deployed on Vercel.',
@@ -198,7 +218,7 @@ export const projects = [
     visual: 'heatmap' as const,
   },
   {
-    no: '18',
+    no: '20',
     name: 'TaskManager',
     kind: 'Python · Utility',
     desc: 'Lightweight Python task management application.',

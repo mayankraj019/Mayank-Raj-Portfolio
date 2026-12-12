@@ -19,101 +19,26 @@ export function WorkBack() {
   )
 }
 
-type ProjectItem = (typeof projects)[number]
-
-const STACK_META: Record<string, { score: string; scoreLabel: string; rows: [string, string][]; legend?: [string, string]; chat?: [string, string] }> = {
-  OpenKB: { score: '768', scoreLabel: 'PINECONE DIMS', rows: [], legend: ['CHUNK', 'VECTOR MATCH'] },
-  BookVault: {
-    score: 'AI',
-    scoreLabel: 'STUDY ENGINE',
-    rows: [
-      ['Next.js 16 · App Router', 'SSR'],
-      ['Express · REST API', 'CORE'],
-      ['PostgreSQL · Prisma', 'DB'],
-      ['Gemini AI · Flashcards', 'LLM'],
-    ],
-  },
-  'Real-Time Stock Screener': { score: 'WS', scoreLabel: 'KAFKA STREAM', rows: [], legend: ['OVERSOLD', 'BREAKOUT'] },
-  'Realtime Order Updates': { score: 'IO', scoreLabel: 'PG LISTEN/NOTIFY', rows: [], legend: ['QUEUED', 'PUSHED'] },
-  'Production Control Dashboard': {
-    score: 'TS',
-    scoreLabel: 'CONTROL SUITE',
-    rows: [
-      ['TypeScript · Strict', '100%'],
-      ['React · Live Telemetry', 'UI'],
-      ['Tailwind CSS · Layout', 'GRID'],
-      ['Vite · Production Build', 'FAST'],
-    ],
-  },
-  'Ink-Thought': {
-    score: 'SPA',
-    scoreLabel: 'INDEXEDDB',
-    rows: [],
-    chat: ['“Drafting a distraction-free essay offline.”', '✦ Saved locally · IndexedDB synced'],
-  },
-  ConnectFlow: {
-    score: '03',
-    scoreLabel: 'INQUIRY STEPS',
-    rows: [
-      ['React · Multi-Step Form', 'FLOW'],
-      ['Vite · Instant HMR', 'BUILD'],
-      ['Tailwind CSS · Dark Mode', 'UI'],
-      ['Framer Motion · Transitions', 'ANIM'],
-    ],
-  },
-  NavX: {
-    score: 'UI',
-    scoreLabel: 'MOTION STACK',
-    rows: [],
-    chat: ['“Interactive timeline + dark mode portfolio.”', '✦ Framer Motion · Web3Forms ready'],
-  },
-  'NextGen Store': {
-    score: 'JS',
-    scoreLabel: 'STOREFRONT',
-    rows: [],
-    chat: ['“Filter catalog, add to cart, checkout.”', '✦ REST APIs · Live cart state'],
-  },
-  'Faculty Dashboard': { score: 'DB', scoreLabel: 'FACULTY SUITE', rows: [], legend: ['COURSE', 'ACTIVE'] },
-  Handverse: { score: 'UI', scoreLabel: 'VERCEL EDGE', rows: [], legend: ['IDLE', 'ACTIVE'] },
-  TaskManager: {
-    score: 'PY',
-    scoreLabel: 'TASK QUEUE',
-    rows: [
-      ['Python · Core Engine', 'PY'],
-      ['CLI · Task Runner', 'CMD'],
-      ['OOP · Clean Modules', 'ARCH'],
-      ['Automation · Workflows', 'AUTO'],
-    ],
-  },
-}
-
-function Visual({ project }: { project: ProjectItem }) {
+function Visual({ kind }: { kind: 'gauge' | 'heatmap' | 'outfit' }) {
   const cells = useMemo(() => Array.from({ length: 84 }, () => Math.random()), [])
-  const meta = STACK_META[project.name]
-  if (project.visual === 'gauge') {
-    const rows: [string, string][] =
-      meta?.rows.length
-        ? meta.rows
-        : project.tech.map((t, i) => [t, i % 2 === 0 ? 'CORE' : 'STACK'])
+  if (kind === 'gauge')
     return (
       <div className="vis vis-gauge">
         <svg viewBox="0 0 200 120">
           <path d="M20,110 A80,80 0 0,1 180,110" className="g-bg" />
           <path d="M20,110 A80,80 0 0,1 180,110" className="g-fg" />
         </svg>
-        <div className="g-score"><b>{meta?.score ?? project.no}</b><span className="mono">{meta?.scoreLabel ?? project.kind}</span></div>
+        <div className="g-score"><b>94</b><span className="mono">READINESS SCORE</span></div>
         <div className="g-rows">
-          {rows.map(([label, tag], i) => (
-            <div key={label} className={'g-row' + (i % 2 === 0 ? ' hot' : '')}>
-              <span className="dot" />{label}<span className="mono">{tag}</span>
+          {['Full-Stack Engineering', 'AI / RAG Systems', 'System Design', 'DSA & Problem Solving'].map((r, i) => (
+            <div key={r} className={'g-row' + (i % 2 === 0 ? ' hot' : '')}>
+              <span className="dot" />{r}<span className="mono">{i % 2 === 0 ? '96%' : '88%'}</span>
             </div>
           ))}
         </div>
       </div>
     )
-  }
-  if (project.visual === 'heatmap') {
-    const [lo, hi] = meta?.legend ?? ['LOW', 'HIGH']
+  if (kind === 'heatmap')
     return (
       <div className="vis vis-heat">
         <div className="heat-grid">
@@ -121,24 +46,19 @@ function Visual({ project }: { project: ProjectItem }) {
             <span key={i} style={{ ['--v' as any]: v, animationDelay: `${(i % 12) * 0.12 + Math.floor(i / 12) * 0.05}s` }} />
           ))}
         </div>
-        <div className="heat-legend mono"><span>{lo}</span><i /><span>{hi}</span></div>
+        <div className="heat-legend mono"><span>LOW</span><i /><span>CRITICAL</span></div>
       </div>
     )
-  }
-  const [c1, c2] = meta?.chat ?? [
-    `“${project.name} — ${project.kind}”`,
-    `✦ ${project.tech.join(' · ')}`,
-  ]
   return (
     <div className="vis vis-outfit">
-      <div className="chat mono">{c1}</div>
+      <div className="chat mono">“5-day Goa trip, ₹15k budget, coastal cafés.”</div>
       <div className="look">
         <span className="pc top" />
         <span className="pc bottom" />
         <span className="pc shoe" />
         <span className="pc bag" />
       </div>
-      <div className="chat chat-ai mono">{c2}</div>
+      <div className="chat chat-ai mono">✦ 10,000+ itineraries · MapTiler routes synced</div>
     </div>
   )
 }
@@ -205,18 +125,24 @@ export default function Work() {
                   <span>{pr.kind}</span>
                 </div>
                 <h3>
-                  <a href={'live' in pr && pr.live ? pr.live : pr.link} target="_blank" rel="noreferrer">
-                    {pr.name}
-                  </a>
+                  {'live' in pr && pr.live ? (
+                    <a href={pr.live} target="_blank" rel="noreferrer">{pr.name}</a>
+                  ) : 'link' in pr && pr.link ? (
+                    <a href={pr.link} target="_blank" rel="noreferrer">{pr.name}</a>
+                  ) : (
+                    pr.name
+                  )}
                 </h3>
                 <p>{pr.desc}</p>
                 <div className="chips">
                   {pr.tech.map((t) => <span key={t}>{t}</span>)}
                 </div>
                 <div style={{ display: 'flex', gap: '18px', flexWrap: 'wrap' }}>
-                  <a className="card-link" href={pr.link} target="_blank" rel="noreferrer" data-cursor="Code">
-                    <Roll>View on GitHub</Roll> <span>↗</span>
-                  </a>
+                  {'link' in pr && pr.link && (
+                    <a className="card-link" href={pr.link} target="_blank" rel="noreferrer" data-cursor="Code">
+                      <Roll>View on GitHub</Roll> <span>↗</span>
+                    </a>
+                  )}
                   {'live' in pr && pr.live && (
                     <a className="card-link" href={pr.live} target="_blank" rel="noreferrer" data-cursor="Open">
                       <Roll>Live Demo</Roll> <span>↗</span>
@@ -225,17 +151,36 @@ export default function Work() {
                 </div>
               </div>
               {'image' in pr && pr.image ? (
-                <a
-                  className="vis vis-img"
-                  href={pr.live || pr.link}
-                  target="_blank"
-                  rel="noreferrer"
-                  style={{ background: 'imageBg' in pr && pr.imageBg ? pr.imageBg : undefined }}
-                >
-                  <img src={pr.image} alt={`${pr.name} logo`} />
-                </a>
+                'live' in pr && pr.live ? (
+                  <a
+                    className="vis vis-img"
+                    href={pr.live}
+                    target="_blank"
+                    rel="noreferrer"
+                    style={{ background: 'imageBg' in pr && pr.imageBg ? pr.imageBg : undefined }}
+                  >
+                    <img src={pr.image} alt={`${pr.name} logo`} />
+                  </a>
+                ) : 'link' in pr && pr.link ? (
+                  <a
+                    className="vis vis-img"
+                    href={pr.link}
+                    target="_blank"
+                    rel="noreferrer"
+                    style={{ background: 'imageBg' in pr && pr.imageBg ? pr.imageBg : undefined }}
+                  >
+                    <img src={pr.image} alt={`${pr.name} logo`} />
+                  </a>
+                ) : (
+                  <div
+                    className="vis vis-img"
+                    style={{ background: 'imageBg' in pr && pr.imageBg ? pr.imageBg : undefined }}
+                  >
+                    <img src={pr.image} alt={`${pr.name} logo`} />
+                  </div>
+                )
               ) : (
-                <Visual project={pr} />
+                <Visual kind={pr.visual} />
               )}
             </div>
           ))}
