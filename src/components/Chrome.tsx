@@ -48,44 +48,6 @@ export function Preloader({ progress, done }: { progress: number; done: boolean 
   )
 }
 
-/* ───────────────────────── Cursor ───────────────────────── */
-export function Cursor() {
-  const dot = useRef<HTMLDivElement>(null)
-  const ring = useRef<HTMLDivElement>(null)
-  const label = useRef<HTMLSpanElement>(null)
-  useEffect(() => {
-    if (matchMedia('(pointer: coarse)').matches) return
-    document.documentElement.classList.add('has-cursor')
-    const p = { x: innerWidth / 2, y: innerHeight / 2 }
-    const r = { x: p.x, y: p.y }
-    const mv = (e: PointerEvent) => {
-      p.x = e.clientX
-      p.y = e.clientY
-      const t = (e.target as HTMLElement)?.closest?.('[data-cursor]') as HTMLElement | null
-      ring.current!.classList.toggle('big', !!t)
-      label.current!.textContent = t?.dataset.cursor || ''
-    }
-    const tick = () => {
-      r.x += (p.x - r.x) * 0.16
-      r.y += (p.y - r.y) * 0.16
-      dot.current!.style.transform = `translate3d(${p.x}px,${p.y}px,0)`
-      ring.current!.style.transform = `translate3d(${r.x}px,${r.y}px,0)`
-    }
-    window.addEventListener('pointermove', mv)
-    gsap.ticker.add(tick)
-    return () => {
-      window.removeEventListener('pointermove', mv)
-      gsap.ticker.remove(tick)
-    }
-  }, [])
-  return (
-    <>
-      <div className="c-dot" ref={dot} />
-      <div className="c-ring" ref={ring}><span ref={label} /></div>
-    </>
-  )
-}
-
 /* ───────────────────────── Magnetic ───────────────────────── */
 export function Magnetic({ children, strength = 0.35 }: { children: ReactNode; strength?: number }) {
   const ref = useRef<HTMLDivElement>(null)

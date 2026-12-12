@@ -32,7 +32,6 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--blue-deep); out
 .contact a:focus-visible, .contact button:focus-visible, .hud.on-red a:focus-visible, .hud.on-red button:focus-visible { outline-color: #fff; }
 .mono { font-family: var(--mono); font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; }
 .red { color: var(--red); }
-html.has-cursor, html.has-cursor * { cursor: none !important; }
 
 /* ───────── layers ───────── */
 .layer-back { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
@@ -66,18 +65,6 @@ main { position: relative; z-index: 3; }
 .pl-line { overflow: hidden; }
 .pl-line > * { display: inline-block; }
 .pl-num { font-family: var(--display); font-size: min(26vw, 40vh); line-height: 0.95; letter-spacing: -0.02em; }
-
-/* ───────── cursor ───────── */
-.c-dot, .c-ring { position: fixed; left: 0; top: 0; pointer-events: none; z-index: 200; border-radius: 50%; }
-.c-dot { width: 8px; height: 8px; margin: -4px 0 0 -4px; background: var(--red); box-shadow: 0 0 0 1.5px #fff; }
-.c-ring {
-  width: 42px; height: 42px; margin: -21px 0 0 -21px; border: 1px solid rgba(56, 169, 245, 0.6);
-  display: grid; place-items: center; transition: width 0.45s var(--ease), height 0.45s var(--ease), margin 0.45s var(--ease), background 0.3s;
-}
-.c-ring span { font-family: var(--mono); font-size: 11px; text-transform: uppercase; color: #fff; opacity: 0; transition: opacity 0.2s; }
-.c-ring.big { width: 92px; height: 92px; margin: -46px 0 0 -46px; background: var(--red); border-color: var(--red); mix-blend-mode: normal; }
-.c-ring.big span { opacity: 1; }
-html:not(.has-cursor) .c-dot, html:not(.has-cursor) .c-ring { display: none; }
 
 .grain {
   position: fixed; inset: -50%; z-index: 90; pointer-events: none; opacity: 0.05;

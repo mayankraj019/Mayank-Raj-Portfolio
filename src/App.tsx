@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { startDirector, lenis } from './engine/director'
 import { loadFrames } from './engine/frames'
 import Stage from './components/Stage'
-import { Preloader, Cursor, Hud } from './components/Chrome'
+import { Preloader, Hud } from './components/Chrome'
 import Hero, { HeroBack } from './scenes/Hero'
 import About, { AboutBack } from './scenes/About'
 import Work, { WorkBack } from './scenes/Work'
@@ -60,7 +60,6 @@ export default function App() {
       </main>
 
       <Hud />
-      <Cursor />
       <Preloader progress={progress} done={ready} />
     </>
   )
