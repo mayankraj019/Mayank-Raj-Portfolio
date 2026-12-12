@@ -95,8 +95,9 @@ export default function Work() {
       const ex = exit
       c.style.transform = `translate3d(${-ex * 40}vw,${y + (1 - intro) * 60}vh,${z}px) rotateX(${rx}deg) rotateY(${(1 - intro) * -25 + ex * -20}deg) scale(${sc})`
       c.style.opacity = String(op * Math.min(1, intro * 1.4))
+      c.style.visibility = op <= 0.01 || intro <= 0.01 ? 'hidden' : 'visible'
       c.style.zIndex = String(100 - Math.round(Math.abs(d) * 10) + (d > 0 ? -50 : 0))
-      c.style.pointerEvents = Math.abs(d) < 0.4 ? 'auto' : 'none'
+      c.style.pointerEvents = Math.abs(d) <= 0.52 ? 'auto' : 'none'
     })
     const idx = Math.round(q)
     count.current!.textContent = String(idx + 1).padStart(2, '0')
