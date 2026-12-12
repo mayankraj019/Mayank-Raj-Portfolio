@@ -2,6 +2,7 @@ import { useMemo, useRef } from 'react'
 import { projects } from '../data'
 import { useScene, range, eInOut, eOut } from '../engine/hooks'
 import { Roll } from '../components/Chrome'
+import { scrollToY } from '../engine/director'
 
 /* A red perspective floor that rushes forward while she types. */
 export function WorkBack() {
@@ -68,7 +69,16 @@ export default function Work() {
   const head = useRef<HTMLDivElement>(null)
   const count = useRef<HTMLSpanElement>(null)
   const bar = useRef<HTMLDivElement>(null)
+  const curIdx = useRef(0)
   const N = projects.length
+
+  const stepCard = (delta: number) => {
+    const sec = document.getElementById('work')
+    if (!sec) return
+    const next = Math.max(0, Math.min(N - 1, curIdx.current + delta))
+    const p = 0.06 + (next / Math.max(1, N - 1)) * 0.88
+    scrollToY(sec.offsetTop + p * Math.max(1, sec.offsetHeight - window.innerHeight))
+  }
 
   useScene('work', ({ enter, p, exit }) => {
     // deck with a little dwell on each card
@@ -100,13 +110,14 @@ export default function Work() {
       c.style.pointerEvents = Math.abs(d) <= 0.52 ? 'auto' : 'none'
     })
     const idx = Math.round(q)
+    curIdx.current = idx
     count.current!.textContent = String(idx + 1).padStart(2, '0')
     bar.current!.style.transform = `scaleX(${q / (N - 1)})`
     head.current!.style.opacity = String(Math.min(1, enter * 1.6) * Math.max(0, 1 - exit * 2.4))
   })
 
   return (
-    <section id="work" className="scene" style={{ height: `${Math.max(460, N * 95)}vh` }}>
+    <section id="work" className="scene" style={{ height: `${Math.max(460, N * 65)}vh` }}>
       <div className="sticky">
         <div className="work-head" ref={head}>
           <div className="label mono"><span className="red">(02)</span> — Selected work</div>
@@ -114,6 +125,10 @@ export default function Work() {
             <span ref={count}>01</span><span className="of">/ {String(N).padStart(2, '0')}</span>
           </div>
           <div className="work-bar"><div ref={bar} /></div>
+          <div className="work-step">
+            <button type="button" aria-label="Previous project" onClick={() => stepCard(-1)}>‹</button>
+            <button type="button" aria-label="Next project" onClick={() => stepCard(1)}>›</button>
+          </div>
         </div>
 
         <div className="deck">

@@ -5,6 +5,7 @@ import gsap from 'gsap'
 export default function TiltCard({ children, className = '', max = 14 }: { children: ReactNode; className?: string; max?: number }) {
   const ref = useRef<HTMLDivElement>(null)
   useEffect(() => {
+    if (matchMedia('(pointer: coarse)').matches) return
     const el = ref.current!
     const rx = gsap.quickTo(el, 'rotationX', { duration: 0.7, ease: 'power3.out' })
     const ry = gsap.quickTo(el, 'rotationY', { duration: 0.7, ease: 'power3.out' })

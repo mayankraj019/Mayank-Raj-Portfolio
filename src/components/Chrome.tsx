@@ -52,6 +52,7 @@ export function Preloader({ progress, done }: { progress: number; done: boolean 
 export function Magnetic({ children, strength = 0.35 }: { children: ReactNode; strength?: number }) {
   const ref = useRef<HTMLDivElement>(null)
   useEffect(() => {
+    if (matchMedia('(pointer: coarse)').matches) return
     const el = ref.current!
     const inner = el.firstElementChild as HTMLElement
     const xTo = gsap.quickTo(inner, 'x', { duration: 0.6, ease: 'elastic.out(1,0.4)' })
@@ -90,6 +91,7 @@ export function Hud() {
   const pct = useRef<HTMLSpanElement>(null)
   const root = useRef<HTMLDivElement>(null)
   const [active, setActive] = useState(0)
+  const [menuOpen, setMenuOpen] = useState(false)
 
   useEffect(() => {
     let lastScene = -1
@@ -118,7 +120,31 @@ export function Hud() {
             </button>
           ))}
         </nav>
+        <button
+          className="hud-mbtn mono"
+          aria-expanded={menuOpen}
+          aria-label="Toggle section menu"
+          onClick={() => setMenuOpen((v) => !v)}
+        >
+          {menuOpen ? 'Close ✕' : `${SCENES[active]?.label ?? 'Menu'} ▾`}
+        </button>
       </header>
+      {menuOpen && (
+        <nav className="hud-drawer" aria-label="Mobile sections">
+          {SCENES.map((s, i) => (
+            <button
+              key={s.id}
+              className={active === i ? 'on' : ''}
+              onClick={() => {
+                setMenuOpen(false)
+                scrollToId(s.id)
+              }}
+            >
+              {s.label}
+            </button>
+          ))}
+        </nav>
+      )}
       <div className="hud-br mono">
         <span ref={pct}>00</span>%
         <div className="hud-rail"><div ref={bar} /></div>

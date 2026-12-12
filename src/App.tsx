@@ -18,14 +18,28 @@ export default function App() {
   useEffect(() => {
     startDirector()
     const t0 = performance.now()
+    let done = false
+    const finish = () => {
+      if (done) return
+      done = true
+      setReady(true)
+    }
+    const maxTimer = setTimeout(() => {
+      setProgress(1)
+      finish()
+    }, 6000)
     loadFrames(setProgress).then(() => {
+      clearTimeout(maxTimer)
       // keep the loader on screen long enough to feel intentional
       const wait = Math.max(0, 1400 - (performance.now() - t0))
-      setTimeout(() => setReady(true), wait)
+      setTimeout(finish, wait)
     })
     const onIntro = () => lenis?.start()
     window.addEventListener('intro', onIntro)
-    return () => window.removeEventListener('intro', onIntro)
+    return () => {
+      clearTimeout(maxTimer)
+      window.removeEventListener('intro', onIntro)
+    }
   }, [])
 
   return (

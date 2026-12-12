@@ -101,10 +101,12 @@ function sceneFrame(i: number, p: number) {
 }
 
 function tick() {
-  const y = lenis ? lenis.animatedScroll : window.scrollY
   const vh = window.innerHeight
   const vw = window.innerWidth
   const mobile = vw < 820
+  const coarse = matchMedia('(pointer: coarse)').matches
+  const rawY = mobile || coarse ? window.scrollY : lenis ? lenis.animatedScroll : window.scrollY
+  const y = Math.max(0, rawY)
 
   // scenes
   SCENES.forEach((s, i) => {
@@ -169,15 +171,30 @@ export function startDirector() {
   const ro = new ResizeObserver(() => measure())
   ro.observe(document.body)
   window.addEventListener('resize', measure)
+  window.visualViewport?.addEventListener('resize', measure)
   document.fonts?.ready.then(measure)
 }
 
 export function scrollToId(id: string) {
   const i = SCENES.findIndex((s) => s.id === id)
-  if (i < 0 || !lenis) return
+  if (i < 0) return
+  measure()
   // land a little into the scene so the pose has settled
   const target = metrics[i].top + (id === 'hero' ? 0 : window.innerHeight * 0.05)
+  if (window.innerWidth < 820 || matchMedia('(pointer: coarse)').matches) {
+    window.scrollTo({ top: target, behavior: 'smooth' })
+    return
+  }
+  if (!lenis) return
   lenis.scrollTo(target, { duration: 2.2, easing: (t) => 1 - Math.pow(1 - t, 4) })
+}
+
+export function scrollToY(target: number) {
+  if (window.innerWidth < 820 || matchMedia('(pointer: coarse)').matches) {
+    window.scrollTo({ top: target, behavior: 'smooth' })
+    return
+  }
+  lenis?.scrollTo(target, { duration: 0.9, easing: (t) => 1 - Math.pow(1 - t, 3) })
 }
 
 export { clamp, easeIO }
