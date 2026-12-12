@@ -144,7 +144,13 @@ export default function Work() {
                   )}
                 </div>
               </div>
-              <Visual kind={pr.visual} />
+              {'image' in pr && pr.image ? (
+                <a className="vis vis-img" href={pr.live || pr.link} target="_blank" rel="noreferrer">
+                  <img src={pr.image} alt={`${pr.name} logo`} />
+                </a>
+              ) : (
+                <Visual kind={pr.visual} />
+              )}
             </div>
           ))}
         </div>

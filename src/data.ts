@@ -33,6 +33,7 @@ export const projects = [
     tech: ['Next.js', 'TypeScript', 'Gemini AI', 'Supabase'],
     link: 'https://github.com/mayankraj019/Plannora',
     live: 'https://plannora.co.in/',
+    image: 'plannora.jpg',
     visual: 'outfit' as const,
   },
   {

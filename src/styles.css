@@ -227,6 +227,8 @@ a:hover .roll-in, button:hover .roll-in { transform: translateY(-50%); }
 .chips span { font-size: 11.5px; font-weight: 600; padding: 6px 11px; border-radius: 999px; border: 1px solid var(--line); background: #fafafa; }
 .card-link { display: inline-flex; gap: 8px; align-items: center; font-weight: 700; font-size: 14px; color: var(--red); }
 .vis { position: relative; border-radius: 22px; background: linear-gradient(155deg, var(--blue-2) 0%, var(--blue-deep) 100%); color: #fff; overflow: hidden; padding: 22px; display: flex; flex-direction: column; justify-content: center; }
+.vis-img { padding: 0; background: #0c0e14; }
+.vis-img img { width: 100%; height: 100%; object-fit: contain; display: block; }
 .vis::after { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 80% 0%, rgba(255, 255, 255, 0.28), transparent 50%); pointer-events: none; }
 .vis-gauge svg { width: 100%; max-width: 260px; margin: 0 auto; display: block; }
 .g-bg, .g-fg { fill: none; stroke-width: 16; stroke-linecap: round; }
